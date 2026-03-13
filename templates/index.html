@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>VISWAM AI Portal</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: linear-gradient(135deg, #f0f8ff, #dbeeff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #007bff;
+      animation: fadeIn 1s ease-in;
+    }
+
+    p.tagline {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #555;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.3s ease, background 0.3s;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-blue {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    .btn-blue:hover {
+      background-color: #0056b3;
+    }
+
+    .btn-green {
+      background-color: #28a745;
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      background-color: #1e7e34;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 40px auto 20px;
+      padding: 0 20px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card img {
+      width: 50px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      margin: 10px 0;
+      color: #007bff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #f1f1f1;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    .quiz-form {
+      display: none;
+      background: #fff;
+      padding: 30px;
+      margin-top: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .quiz-form h2 {
+      color: #333;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .audio-buttons {
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>📚 VISWAM AI Portal</h1>
+    <p class="tagline">
+      Help us build culturally rich Telugu AI tools by contributing your stories, uploading data, and analyzing cultural
+      insights. Together, we preserve and empower our language & heritage.
+    </p>
+
+    <div class="button-group">
+      <a class="btn btn-blue" href="/submit">✨ Contribute Data</a>
+      <a class="btn btn-green" href="/submissions">📄 View Submissions</a>
+      <a class="btn btn-blue" href="/describe">📊 Analyze CSV</a>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <img src="https://img.icons8.com/emoji/48/open-book-emoji.png" alt="Data Upload">
+        <h3>Preserve Culture</h3>
+        <p>Upload folk stories, songs, and local knowledge to enrich the digital Telugu heritage archive.</p>
+      </div>
+      <div class="feature-card">
+        <img src="https://img.icons8.com/color/48/data-sheet.png" alt="CSV Analysis">
+        <h3>Analyze Datasets</h3>
+        <p>Gain quick insights into your cultural datasets with structured summaries and clean reports.</p>
+      </div>
+      <div class="feature-card">
+        <img src="https://img.icons8.com/color/48/artificial-intelligence.png" alt="AI Insights">
+        <h3>AI for Social Good</h3>
+        <p>Use technology to generate meaning from community data and support social innovation.</p>
+      </div>
+    </div>
+    <div class="audio-buttons">
+      <div class="button-group">
+        <a class="btn btn-blue" href="/text_to_speech">🔊 Text to Audio</a>
+        <a class="btn btn-green" href="/voice_to_text">🎤 Voice to Text</a>
+      </div>
+    </div>
+
+
+    <hr>
+    <button class="btn btn-green"
+      onclick="document.getElementById('quizSection').style.display='block'; this.style.display='none';">🎯 Take
+      Cultural Quiz</button>
+
+    <div class="quiz-form" id="quizSection">
+      <h2>🧠 Test Your Cultural Knowledge</h2>
+      <form method="POST" action="/quiz">
+
+        <label>Enter your name:</label>
+        <input type="text" name="username" required><br><br>
+
+        <label>Sort Questions By:</label>
+        <select name="sort_by">
+          <option value="none">-- No Sorting --</option>
+          <option value="category">Category</option>
+          <option value="difficulty">Difficulty</option>
+        </select><br><br>
+
+        {% for q in quiz_data %}
+        <div>
+          <p><strong>{{ loop.index }}. {{ q.question }}</strong></p>
+          {% for option in q.options %}
+          <label>
+            <input type="radio" name="answer{{ loop.index0 }}" value="{{ option }}" required>
+            {{ option }}
+          </label><br>
+          {% endfor %}
+          <input type="hidden" name="correct{{ loop.index0 }}" value="{{ q.answer }}">
+          <br>
+        </div>
+        {% endfor %}
+
+        <input type="hidden" name="total_questions" value="{{ quiz_data | length }}">
+        <button type="submit" class="btn btn-blue">Submit Quiz</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 VISWAM | Built with ❤️ for language, culture & AI for social good.
+  </footer>
+  <script>
+    document.querySelector("select[name='sort_by']").addEventListener("change", function () {
+      window.location.href = "/quiz?sort_by=" + this.value;
+    });
+  </script>
+
+</body>
+
+</html>

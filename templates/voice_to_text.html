@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Transcription | Cultural Heritage Archive</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3f37c9;
+      --accent: #4cc9f0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1.5rem;
+      border: none;
+    }
+
+    .nav-tabs .nav-link {
+      color: #555;
+      font-weight: 600;
+      border: none;
+      padding: 1rem 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .nav-tabs .nav-link.active {
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+      background: transparent;
+    }
+
+    .nav-tabs .nav-link:hover {
+      background-color: rgba(67, 97, 238, 0.05);
+    }
+
+    .upload-area {
+      border: 2px dashed #ccc;
+      border-radius: 10px;
+      padding: 3rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .upload-area:hover {
+      border-color: var(--primary);
+      background-color: rgba(67, 97, 238, 0.05);
+    }
+
+    .record-btn {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: none;
+      background: #dc3545;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+      transition: all 0.3s;
+      animation: pulse 2s infinite;
+    }
+
+    .record-btn.recording {
+      background: #343a40;
+      animation: none;
+      transform: scale(0.9);
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+      }
+
+      70% {
+        box-shadow: 0 0 0 20px rgba(220, 53, 69, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+      }
+    }
+
+    .result-box {
+      background: #f8f9fa;
+      border-left: 5px solid var(--primary);
+      padding: 1.5rem;
+      border-radius: 5px;
+      margin-top: 2rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark mb-5">
+    <div class="container">
+      <a class="navbar-brand" href="/"><i class="fas fa-archive me-2"></i>Cultural Heritage Archive</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/describe">Analyze CSV</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Voice to Text</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card main-card animate__animated animate__fadeInUp">
+          <div class="card-header text-center">
+            <h2 class="mb-0"><i class="fas fa-microphone-alt me-2"></i>Voice to Text Studio</h2>
+          </div>
+
+          <div class="card-body p-0">
+            <!-- Tabs -->
+            <ul class="nav nav-tabs nav-fill" id="audioTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="upload-tab" data-bs-toggle="tab" data-bs-target="#upload"
+                  type="button" role="tab">
+                  <i class="fas fa-file-audio me-2"></i>Upload File
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="record-tab" data-bs-toggle="tab" data-bs-target="#record" type="button"
+                  role="tab">
+                  <i class="fas fa-microphone me-2"></i>Live Recording
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content p-4" id="audioTabContent">
+              <!-- Upload Tab -->
+              <div class="tab-pane fade show active" id="upload" role="tabpanel">
+                <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                  <input type="file" name="audio" id="audioInput" accept="audio/*" class="d-none"
+                    onchange="updateFileName()">
+
+                  <div class="upload-area mb-4" onclick="document.getElementById('audioInput').click()">
+                    <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-3"></i>
+                    <h4>Click to Upload Audio</h4>
+                    <p class="text-muted" id="fileName">Supports MP3, WAV, M4A</p>
+                  </div>
+
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                      <i class="fas fa-magic me-2"></i>Transcribe Audio
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Recording Tab -->
+              <div class="tab-pane fade" id="record" role="tabpanel">
+                <div class="text-center py-4">
+                  <div class="mb-4">
+                    <button id="recordBtn" class="record-btn mb-3" onclick="toggleRecording()">
+                      <i class="fas fa-microphone"></i>
+                    </button>
+                    <p class="lead" id="recordStatus">Tap to Start Recording</p>
+                    <div id="visualizer" class="d-none">
+                      <div class="spinner-grow text-danger" role="status"></div>
+                      <div class="spinner-grow text-danger ms-2" role="status"></div>
+                      <div class="spinner-grow text-danger ms-2" role="status"></div>
+                    </div>
+                  </div>
+
+                  <!-- Hidden form to submit blob -->
+                  <form id="recordForm" method="POST" enctype="multipart/form-data">
+                    <input type="file" name="audio" id="blobInput" class="d-none">
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Result Section -->
+            {% if transcript %}
+            <div class="p-4 border-top bg-light animate__animated animate__fadeIn">
+              <h4 class="mb-3"><i class="fas fa-align-left me-2"></i>Transcription Result</h4>
+              <div class="result-box position-relative">
+                <button class="btn btn-sm btn-outline-secondary position-absolute top-0 end-0 m-2" onclick="copyText()">
+                  <i class="fas fa-copy"></i>
+                </button>
+                <p id="transcriptText" class="mb-0">{{ transcript }}</p>
+              </div>
+            </div>
+            {% endif %}
+
+            <!-- Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="p-3">
+              {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function updateFileName() {
+      const input = document.getElementById('audioInput');
+      if (input.files.length > 0) {
+        document.getElementById('fileName').innerHTML = `<strong class="text-primary">${input.files[0].name}</strong>`;
+      }
+    }
+
+    function copyText() {
+      const text = document.getElementById('transcriptText').innerText;
+      navigator.clipboard.writeText(text);
+      alert('Copied to clipboard!');
+    }
+
+    // Recording Logic
+    let mediaRecorder;
+    let audioChunks = [];
+    let isRecording = false;
+
+    async function toggleRecording() {
+      const btn = document.getElementById('recordBtn');
+      const status = document.getElementById('recordStatus');
+      const vis = document.getElementById('visualizer');
+
+      if (!isRecording) {
+        // Start
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+
+          mediaRecorder.ondataavailable = event => {
+            audioChunks.push(event.data);
+          };
+
+          mediaRecorder.onstop = uploadRecording;
+
+          mediaRecorder.start();
+          isRecording = true;
+          btn.innerHTML = '<i class="fas fa-stop"></i>';
+          btn.classList.add('recording');
+          status.innerText = "Recording... Tap to Stop";
+          status.classList.add('text-danger', 'fw-bold');
+          vis.classList.remove('d-none');
+        } catch (err) {
+          alert("Microphone access denied or not supported.");
+          console.error(err);
+        }
+      } else {
+        // Stop
+        mediaRecorder.stop();
+        isRecording = false;
+        btn.innerHTML = '<i class="fas fa-microphone"></i>';
+        btn.classList.remove('recording');
+        status.innerText = "Processing...";
+        status.classList.remove('text-danger', 'fw-bold');
+        vis.classList.add('d-none');
+      }
+    }
+
+    function uploadRecording() {
+      const audioBlob = new Blob(audioChunks, { type: 'audio/wav' }); // Try sending as wav
+      const file = new File([audioBlob], "recording.wav", { type: "audio/wav" });
+
+      // Create a fake data transfer to populate the file input
+      const container = new DataTransfer();
+      container.items.add(file);
+
+      document.getElementById('audioInput').files = container.files;
+
+      // Submit the main upload form
+      document.getElementById('uploadForm').submit();
+    }
+  </script>
+</body>
+
+</html>

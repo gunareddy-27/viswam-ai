@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Submissions | VISWAM AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #f3f8ff, #eef1f5);
+      margin: 0;
+      padding: 30px 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #6c757d;
+    }
+
+    .actions-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn i {
+      margin-right: 8px;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background-color: #28a745;
+    }
+
+    .btn-success:hover {
+      background-color: #1e7e34;
+    }
+
+    .btn-secondary {
+      background-color: #6c757d;
+    }
+
+    .btn-secondary:hover {
+      background-color: #545b62;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #f1f1f1;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f5f7fa;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: #6c757d;
+    }
+
+    tbody tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .action-cell {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .view-btn { background-color: #007bff; }
+    .view-btn:hover { background-color: #0056b3; }
+
+    .download-btn { background-color: #17a2b8; }
+    .download-btn:hover { background-color: #117a8b; }
+
+    .delete-btn { background-color: #dc3545; }
+    .delete-btn:hover { background-color: #b21f2d; }
+
+    .file-type-badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: capitalize;
+      display: inline-block;
+    }
+
+    .type-Images { background-color: #e3f2fd; color: #007bff; }
+    .type-Audio { background-color: #e6ffed; color: #28a745; }
+    .type-Video { background-color: #fff3cd; color: #ffc107; }
+    .type-Text { background-color: #f3e8ff; color: #6f42c1; }
+    .type-Spreadsheets { background-color: #e0f7fa; color: #17a2b8; }
+    .type-Other { background-color: #e2e3e5; color: #6c757d; }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: #6c757d;
+    }
+
+    .empty-state i {
+      font-size: 50px;
+      margin-bottom: 15px;
+      color: #ced4da;
+    }
+
+    .total-count {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: 500;
+      color: #6c757d;
+    }
+
+    @media (max-width: 768px) {
+      .actions-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      table {
+        min-width: 100%;
+      }
+
+      .action-cell {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-archive"></i> All Metadata Submissions</h1>
+      <p class="subtitle">Browse and manage all cultural files submitted to the platform</p>
+    </header>
+
+    <div class="actions-header">
+      <a href="/" class="btn btn-secondary"><i class="fas fa-home"></i> Home</a>
+      <div>
+        <a href="/submit" class="btn btn-success"><i class="fas fa-plus-circle"></i> Add Submission</a>
+        <a href="/submissions" class="btn"><i class="fas fa-sync-alt"></i> Refresh</a>
+      </div>
+    </div>
+
+    <div class="table-container">
+      {% if records %}
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Category</th>
+            <th>District</th>
+            <th>Language</th>
+            <th>Description</th>
+            <th>Contributor</th>
+            <th>Type</th>
+            <th>Submitted</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in records %}
+          <tr>
+            <td><strong>{{ row['File Name'] }}</strong></td>
+            <td>{{ row['Category'] }}</td>
+            <td>{{ row['District'] }}</td>
+            <td>{{ row['Language'] }}</td>
+            <td>{{ row['Description'] }}</td>
+            <td>{{ row['Contributor'] }}</td>
+            <td>
+              <span class="file-type-badge type-{{ row['Type'] }}">
+                {{ row['Type'] }}
+              </span>
+            </td>
+            <td>
+              {% set ts = row['Timestamp'].split('T') %}
+              {{ ts[0] }}<br><small>{{ ts[1].split('.')[0] }}</small>
+            </td>
+            <td class="action-cell">
+              <a href="{{ url_for('uploaded_file', folder=row['Type'], filename=row['File Name']) }}" 
+                 class="action-btn view-btn" target="_blank">
+                <i class="fas fa-eye"></i> View
+              </a>
+              <a href="{{ url_for('uploaded_file', folder=row['Type'], filename=row['File Name']) }}" 
+                 class="action-btn download-btn" download>
+                <i class="fas fa-download"></i> Download
+              </a>
+              <form method="POST" action="/delete" style="display:inline;">
+                <input type="hidden" name="timestamp" value="{{ row['Timestamp'] }}">
+                <button type="submit" class="action-btn delete-btn">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">
+        <i class="fas fa-box-open"></i>
+        <h3>No Submissions Yet</h3>
+        <p>Start contributing your cultural heritage files today.</p>
+        <a href="/submit" class="btn btn-success"><i class="fas fa-upload"></i> Submit Now</a>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="total-count">
+      Total Records: {{ records|length if records else 0 }}
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.delete-btn').forEach(button => {
+      button.addEventListener('click', function(e) {
+        if (!confirm('Are you sure you want to delete this record? This action is permanent.')) {
+          e.preventDefault();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

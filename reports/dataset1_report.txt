@@ -1,0 +1,47 @@
+Dataset Summary:
+Rows: 819
+Columns: 3
+
+Columns Details:
+- id (object): 819 unique values
+  Samples: 13813011, 13829543, 13865102, 13681603, 13821669
+- dialogue (object): 819 unique values
+  Samples: Paula: Why do they make this game with super hard levels?
+Stew: No idea. I hate those.
+Paula: It really makes it not fun at all.
+Stew: Yep.
+Paula: I just can get past 637 no matter what I do.
+Stew: Did you try looking up the cheats online?
+Paula: Brilliant!, John: do we have practice today?
+Matt: yea think so
+John: great thanks see ya there
+Matt: see ya , Kim: What kind of gift would you like to get?
+Kim: Mom's asking.
+Harry: Haha. No need for a gift for me :D
+Harry: But you can tell your mom I just bought a new sofa and I need pillows.
+Harry: If she asks for the colour, tell her that grey is the best :D
+Kim: Sure! Thanks for info :) , Samuel: <photo_file>
+Virginia: hahaha
+Jack: Hilarious
+Virginia: Where are you?
+Samuel: <location>
+Jack: I love the "happy menu"
+Virginia: What did you order?
+Samuel: Just a joint for now
+Samuel: But mushroom pizza also looks tempting
+Virginia: Is it legal in Laos?
+Samuel: I guess the owner bribed the police
+Jack: Man, it's heaven
+Jack: I need to go there :P , Christie: how are you after the party?
+Katie: really tired... and you?
+Christie: same
+Christie: the party was great!
+Katie: Yeah, we had fun! :)
+- Tweet (object): 819 unique values
+  Samples: No one wants to play ball with Sawyer tonight., Aimee is looking for Maryam., Steve and Rob will talk about new Dream Theater album, after they finish listening., Lucy is panicking because her daughter is 15 now and she is not sure she is prepared as a mother., Sally is not going out because she doesn't feel well. 
+
+
+==================== AI/Automated Analysis ====================
+Structure: The dataset contains 819 records and 3 columns.
+Key Identifiers: Columns that could serve as unique IDs: id, dialogue, Tweet
+Data Health: ✅ The dataset is complete (no missing values).

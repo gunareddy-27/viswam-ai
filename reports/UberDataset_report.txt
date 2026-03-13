@@ -1,0 +1,20 @@
+CSV Structural Summary:
+Dataset Summary:
+Rows: 1156
+Columns: 7
+
+Columns Details:
+- START_DATE (object): 1155 unique values
+  Samples: 7/21/2016 17:42, 12/28/2016 17:02, 12-05-2016 18:04, 06-06-2016 16:16, 12/31/2016 21:32
+- END_DATE (object): 1154 unique values
+  Samples: 07-04-2016 17:49, 2/19/2016 10:48, 11-06-2016 11:04, 12/28/2016 23:18, 03-07-2016 09:47
+- CATEGORY (object): 2 unique values
+  Samples: Business, Business, Business, Business, Business
+- START (object): 177 unique values
+  Samples: Downtown, Oakland, K Street, West Berkeley, Downtown
+- STOP (object): 188 unique values
+  Samples: Morrisville, Morrisville, Unknown Location, Holly Springs, San Francisco
+- MILES (float64): 257 unique values
+  Samples: 5.9, 16.5, 15.1, 0.7, 6.5
+- PURPOSE (object): 10 unique values
+  Samples: Meeting, Temporary Site, Charity ($), Customer Visit, Meeting

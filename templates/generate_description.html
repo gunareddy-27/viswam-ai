@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Description - Cultural Heritage Archive</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .container { max-width: 800px; }
+        .preview-box { background-color: #e9ecef; padding: 15px; border-radius: 5px; }
+        .footer { margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">Cultural Heritage Archive</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/submit">Submit</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/submissions">View Submissions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/describe">Analyze CSV</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/generate-description">Generate Description</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Generate AI Description with CSV Analysis</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="userInput" class="form-label fw-bold">Topic to Describe</label>
+                        <input type="text" class="form-control form-control-lg" id="userInput" 
+                               name="user_input" placeholder="e.g., Traditional farming methods in Kerala" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="csvFile" class="form-label fw-bold">Upload CSV for Context (Optional)</label>
+                        <div class="input-group">
+                            <input class="form-control" type="file" id="csvFile" name="csvfile" accept=".csv">
+                        </div>
+                        <div class="form-text mt-2">
+                            Upload a CSV file to incorporate its data structure into the description
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-magic me-2"></i>Generate Description
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        {% if csv_analysis %}
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">CSV Structure Analysis</h4>
+            </div>
+            <div class="card-body">
+                <div class="preview-box">
+                    <pre>{{ csv_analysis }}</pre>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if description %}
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Generated Description</h4>
+            </div>
+            <div class="card-body">
+                <div class="p-3 border rounded bg-light">
+                    {{ description|safe }}
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between">
+                    <div class="text-muted">
+                        Generated using AI analysis
+                    </div>
+                    <button class="btn btn-outline-success" onclick="copyToClipboard()">
+                        <i class="bi bi-clipboard me-1"></i>Copy to Clipboard
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <footer class="footer py-4 mt-5 bg-light">
+        <div class="container text-center">
+            <p class="mb-0">Cultural Heritage Archive &copy; 2023 | Preserving Traditional Knowledge</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyToClipboard() {
+            const text = `{{ description }}`;
+            navigator.clipboard.writeText(text)
+                .then(() => alert('Description copied to clipboard!'))
+                .catch(err => console.error('Failed to copy: ', err));
+        }
+        
+        // File input feedback
+        document.getElementById('csvFile').addEventListener('change', function(e) {
+            if (this.files.length > 0) {
+                const fileName = this.files[0].name;
+                const label = this.previousElementSibling;
+                label.textContent = `Selected file: ${fileName}`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+CSV Structural Summary:
+Dataset Summary:
+Rows: 9125
+Columns: 3
+
+Columns Details:
+- movieId (int64): 9125 unique values
+  Samples: 97593, 2750, 36509, 89408, 944
+- title (object): 9123 unique values
+  Samples: Waterworld (1995), Kill List (2011), Time to Kill, A (1996), Shrink (2009), Matrix Reloaded, The (2003)
+- genres (object): 902 unique values
+  Samples: Documentary, Animation|Children|Musical, Comedy|Horror|Thriller, Comedy, Action|Drama|Thriller
+
+
+GPT Natural Language Summary:
+❌ Error: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Results</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #f8f9fa);
+      margin: 0;
+      padding: 40px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #007bff;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    p.score {
+      text-align: center;
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+    .result {
+      border-left: 6px solid #007bff;
+      background: #f9f9f9;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .result p {
+      margin: 8px 0;
+    }
+    .correct {
+      color: #28a745;
+      font-weight: bold;
+    }
+    .wrong {
+      color: #dc3545;
+      font-weight: bold;
+    }
+    .actions {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .actions a {
+      display: inline-block;
+      margin: 0 10px;
+      padding: 12px 25px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    .actions a:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🎉 Great Job, {{ username }}!</h2>
+    <p class="score">You scored <strong>{{ score }}</strong> out of <strong>{{ results|length }}</strong> questions.</p>
+
+    {% for r in results %}
+      <div class="result">
+        <p><strong>Q{{ loop.index }}. {{ r.question }}</strong></p>
+        <p>✅ Correct Answer: <span class="correct">{{ r.correct }}</span></p>
+        <p>
+          {% if r.is_correct %}
+            🎯 Your Answer: <span class="correct">{{ r.selected }}</span>
+          {% else %}
+            ❌ Your Answer: <span class="wrong">{{ r.selected }}</span>
+          {% endif %}
+        </p>
+      </div>
+    {% endfor %}
+
+    <div class="actions">
+      <a href="/leaderboard">🏆 View Leaderboard</a>
+      <a href="/">🏠 Home</a>
+    </div>
+  </div>
+
+</body>
+</html>

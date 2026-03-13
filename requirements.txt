@@ -1,0 +1,12 @@
+Flask
+pandas
+speechrecognition
+matplotlib
+seaborn
+flask-socketio
+gTTS
+pydub
+scipy
+numpy
+openpyxl
+python-dotenv

@@ -1,0 +1,75 @@
+CSV Structural Summary:
+Dataset Summary:
+Rows: 569
+Columns: 33
+
+Columns Details:
+- id (int64): 569 unique values
+  Samples: 899147, 911201, 90439701, 91376701, 848406
+- diagnosis (object): 2 unique values
+  Samples: B, B, B, B, B
+- radius_mean (float64): 456 unique values
+  Samples: 12.36, 10.51, 9.676, 13.47, 17.85
+- texture_mean (float64): 479 unique values
+  Samples: 18.05, 13.12, 19.04, 11.89, 14.78
+- perimeter_mean (float64): 522 unique values
+  Samples: 117.8, 87.32, 59.75, 43.79, 69.28
+- area_mean (float64): 539 unique values
+  Samples: 460.3, 507.9, 571.8, 1217.0, 285.7
+- smoothness_mean (float64): 474 unique values
+  Samples: 0.07376, 0.115, 0.08814, 0.1178, 0.09387
+- compactness_mean (float64): 537 unique values
+  Samples: 0.04768, 0.1175, 0.08424, 0.1088, 0.1739
+- concavity_mean (float64): 537 unique values
+  Samples: 0.1554, 0.04336, 0.05115, 0.09789, 0.1324
+- concave points_mean (float64): 542 unique values
+  Samples: 0.05364, 0.01071, 0.04304, 0.01502, 0.04562
+- symmetry_mean (float64): 432 unique values
+  Samples: 0.1812, 0.1215, 0.1516, 0.1893, 0.1592
+- fractal_dimension_mean (float64): 499 unique values
+  Samples: 0.06066, 0.06894, 0.06864, 0.07325, 0.06087
+- radius_se (float64): 540 unique values
+  Samples: 0.1767, 0.5706, 0.3135, 0.1781, 0.2727
+- texture_se (float64): 519 unique values
+  Samples: 1.786, 0.5762, 0.8652, 1.041, 1.35
+- perimeter_se (float64): 533 unique values
+  Samples: 2.329, 7.222, 1.318, 1.893, 1.102
+- area_se (float64): 528 unique values
+  Samples: 28.3, 17.47, 6.802, 26.03, 104.9
+- smoothness_se (float64): 547 unique values
+  Samples: 0.005031, 0.004097, 0.005654, 0.005033, 0.0138
+- compactness_se (float64): 541 unique values
+  Samples: 0.02493, 0.03634, 0.03345, 0.05839, 0.02961
+- concavity_se (float64): 533 unique values
+  Samples: 0.02143, 0.01514, 0.00262, 0.04545, 0.01346
+- concave points_se (float64): 507 unique values
+  Samples: 0.01291, 0.008602, 0.006627, 0.007624, 0.004967
+- symmetry_se (float64): 498 unique values
+  Samples: 0.02168, 0.02028, 0.01285, 0.04183, 0.02941
+- fractal_dimension_se (float64): 545 unique values
+  Samples: 0.003761, 0.006111, 0.002464, 0.00384, 0.001676
+- radius_worst (float64): 457 unique values
+  Samples: 24.47, 30.0, 17.58, 27.9, 16.11
+- texture_worst (float64): 511 unique values
+  Samples: 20.49, 26.37, 27.99, 28.22, 35.46
+- perimeter_worst (float64): 514 unique values
+  Samples: 107.4, 81.81, 126.7, 85.13, 86.7
+- area_worst (float64): 544 unique values
+  Samples: 374.4, 1269.0, 1493.0, 1813.0, 1610.0
+- smoothness_worst (float64): 411 unique values
+  Samples: 0.1066, 0.1464, 0.09293, 0.1883, 0.1168
+- compactness_worst (float64): 529 unique values
+  Samples: 0.1807, 0.1153, 0.085, 0.3835, 0.1397
+- concavity_worst (float64): 539 unique values
+  Samples: 0.6133, 0.8488, 0.0846, 0.226, 0.5703
+- concave points_worst (float64): 492 unique values
+  Samples: 0.1813, 0.1018, 0.09722, 0.04773, 0.1984
+- symmetry_worst (float64): 500 unique values
+  Samples: 0.2177, 0.3109, 0.2349, 0.2663, 0.3469
+- fractal_dimension_worst (float64): 535 unique values
+  Samples: 0.08865, 0.08132, 0.07238, 0.08253, 0.06745
+- Unnamed: 32 (float64): 0 unique values
+
+
+Gemini Natural Language Summary:
+⚠️ Gemini API key not configured

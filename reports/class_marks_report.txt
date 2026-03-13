@@ -1,0 +1,30 @@
+CSV Structural Summary:
+Dataset Summary:
+Rows: 86
+Columns: 12
+
+Columns Details:
+- Total (int64): 27 unique values
+  Samples: 32, 34, 21, 20, 24
+- Q1aM4 (float64): 5 unique values
+  Samples: 4.0, 3.0, 4.0, 4.0, 4.0
+- Q1bM6 (float64): 5 unique values
+  Samples: 6.0, 6.0, 6.0, 6.0, 6.0
+- Q2aM6 (float64): 6 unique values
+  Samples: 6.0, 6.0, 6.0, 3.0, 6.0
+- Q2bM4 (float64): 4 unique values
+  Samples: 2.0, 4.0, 2.0, 4.0, 4.0
+- Q3aM5 (float64): 5 unique values
+  Samples: 2.0, 5.0, 2.0, 3.0, 5.0
+- Q3bM5 (float64): 5 unique values
+  Samples: 5.0, 5.0, 5.0, 5.0, 5.0
+- Q4aM3 (float64): 3 unique values
+  Samples: 3.0, 3.0, 3.0, 2.0, 3.0
+- Q4bM7 (float64): 6 unique values
+  Samples: 4.0, 5.0, 7.0, 1.0, 7.0
+- Q5M10 (float64): 7 unique values
+  Samples: 6.0, 8.0, 8.0, 10.0, 8.0
+- Q6aM4 (float64): 4 unique values
+  Samples: 4.0, 2.0, 4.0, 4.0, 4.0
+- Q6bM6 (float64): 6 unique values
+  Samples: 6.0, 6.0, 6.0, 5.0, 4.0

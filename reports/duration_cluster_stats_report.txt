@@ -1,0 +1,20 @@
+CSV Structural Summary:
+Dataset Summary:
+Rows: 3
+Columns: 5
+
+Columns Details:
+- Cluster (int64): 3 unique values
+  Samples: 0, 2, 1
+- Mean Duration (float64): 3 unique values
+  Samples: 12.787878787878787, 36.78823529411765, 154.0
+- Median Duration (float64): 3 unique values
+  Samples: 13.0, 146.0, 33.0
+- Trip Count (int64): 3 unique values
+  Samples: 330, 85, 5
+- Duration Std Dev (float64): 3 unique values
+  Samples: 5.853622658008033, 17.70593120962577, 11.184698430963468
+
+
+Gemini Natural Language Summary:
+❌ Gemini API Error: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=AIzaSyAc6EL4cGe3u_ww3IBGcgB16YiqPkyqFRU

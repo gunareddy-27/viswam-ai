@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cultural Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f5f5f5;
+    }
+    h2 {
+      color: #007bff;
+      text-align: center;
+    }
+    form {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .question-block {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    .question-block p {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .question-block label {
+      display: block;
+      margin-left: 20px;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 100%;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🧠 Cultural Heritage Quiz</h2>
+
+  <form method="POST" action="/quiz">
+    <label><strong>Enter your name:</strong></label>
+    <input type="text" name="username" placeholder="Your name..." required value="{{ request.form.username or '' }}">
+
+    {% for q in quiz_data %}
+      <div class="question-block">
+        <p>{{ loop.index }}. {{ q.question }}</p>
+        {% for option in q.options %}
+          <label>
+            <input type="radio"
+                   name="answer{{ loop.index0 }}"
+                   value="{{ option }}"
+                   {% if request.form.get('answer' ~ loop.index0) == option %}checked{% endif %}
+                   required>
+            {{ option }}
+          </label>
+        {% endfor %}
+        <input type="hidden" name="correct{{ loop.index0 }}" value="{{ q.answer }}">
+      </div>
+    {% endfor %}
+
+    <input type="hidden" name="total_questions" value="{{ quiz_data | length }}">
+    <button type="submit">Submit Quiz</button>
+  </form>
+
+</body>
+</html>

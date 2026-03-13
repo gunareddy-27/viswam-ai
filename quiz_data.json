@@ -1,0 +1,12 @@
+[
+  {
+    "question": "Which festival is known for Bonalu celebrations in Telangana?",
+    "options": ["Dussehra", "Bonalu", "Holi", "Sankranti"],
+    "answer": "Bonalu"
+  },
+  {
+    "question": "Bathukamma festival is primarily celebrated by women in which state?",
+    "options": ["Tamil Nadu", "Karnataka", "Andhra Pradesh", "Telangana"],
+    "answer": "Telangana"
+  }
+]

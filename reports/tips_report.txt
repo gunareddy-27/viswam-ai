@@ -1,0 +1,28 @@
+CSV Structural Summary:
+Dataset Summary:
+Rows: 244
+Columns: 11
+
+Columns Details:
+- total_bill (float64): 229 unique values
+  Samples: 9.6, 20.49, 14.0, 18.78, 20.27
+- tip (float64): 123 unique values
+  Samples: 2.88, 4.0, 5.85, 3.08, 6.0
+- sex (object): 2 unique values
+  Samples: Male, Male, Male, Female, Male
+- smoker (object): 2 unique values
+  Samples: No, Yes, Yes, No, Yes
+- day (object): 4 unique values
+  Samples: Sat, Thur, Sat, Sun, Sat
+- time (object): 2 unique values
+  Samples: Dinner, Lunch, Lunch, Dinner, Lunch
+- size (int64): 6 unique values
+  Samples: 4, 2, 3, 2, 4
+- price_per_person (float64): 217 unique values
+  Samples: 7.93, 11.98, 5.14, 5.38, 6.02
+- Payer Name (object): 244 unique values
+  Samples: Katherine Bond, Danny Santiago, Charles Newton, Amanda Wilson, Christopher Spears
+- CC Number (int64): 244 unique values
+  Samples: 347435564751626, 3527691170179398, 30324521283406, 4478071379779230, 36231182760859
+- Payment ID (object): 243 unique values
+  Samples: Thur2544, Sat561, Sun1885, Sat239, Sun5814

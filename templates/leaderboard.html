@@ -1,0 +1,58 @@
+<!-- templates/leaderboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS Library (for animations) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #f7fafc, #e2e8f0);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        table {
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+    <h2 class="text-4xl font-bold text-blue-800 mb-6" data-aos="fade-down">🏆 Top Quiz Performers</h2>
+
+    <div class="overflow-x-auto shadow-lg rounded-lg w-full max-w-3xl bg-white" data-aos="zoom-in">
+        <table class="min-w-full table-auto border-collapse border border-gray-200">
+            <thead class="bg-blue-500 text-white">
+                <tr>
+                    <th class="px-6 py-3 text-left text-md font-semibold">Username</th>
+                    <th class="px-6 py-3 text-left text-md font-semibold">Score</th>
+                    <th class="px-6 py-3 text-left text-md font-semibold">Time</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-800">
+                {% for record in records %}
+                <tr class="border-b hover:bg-blue-100 transition-colors duration-300">
+                    <td class="px-6 py-4">{{ record.Username }}</td>
+                    <td class="px-6 py-4">{{ record.Score }}</td>
+                    <td class="px-6 py-4">{{ record.Time }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/" class="mt-6 inline-block px-6 py-2 bg-blue-600 text-white rounded-full shadow hover:bg-blue-700 transition-transform transform hover:scale-105 duration-300" data-aos="fade-up">
+        ⬅ Go Home
+    </a>
+
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Dataset Summary:
+Rows: 30
+Columns: 2
+
+Columns Details:
+- YearsExperience (float64): 28 unique values
+  Samples: 1.5, 10.3, 3.9, 6.0, 2.0
+- Salary (float64): 30 unique values
+  Samples: 91738.0, 113812.0, 39343.0, 37731.0, 122391.0

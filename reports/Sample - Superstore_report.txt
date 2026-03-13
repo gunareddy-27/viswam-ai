@@ -1,0 +1,5 @@
+CSV Structural Summary:
+Error reading CSV: 'utf-8' codec can't decode byte 0xa0 in position 2944: invalid start byte
+
+Gemini Natural Language Summary:
+❌ Gemini API Error: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=AIzaSyAc6EL4cGe3u_ww3IBGcgB16YiqPkyqFRU

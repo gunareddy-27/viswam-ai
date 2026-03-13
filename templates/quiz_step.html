@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cultural Heritage Quiz - Question {{ index + 1 }}</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f5f5f5;
+    }
+    h2 {
+      color: #007bff;
+      text-align: center;
+    }
+    form {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .question-block {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    .question-block p {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .question-block label {
+      display: block;
+      margin-left: 20px;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 100%;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🧠 Cultural Heritage Quiz</h2>
+
+  <form method="POST" action="/quiz">
+    {% if index == 0 %}
+      <label><strong>Enter your name:</strong></label>
+      <input type="text" name="username" placeholder="Your name..." required>
+    {% endif %}
+
+    <div class="question-block">
+      <p><strong>Question {{ index + 1 }} of {{ total }}:</strong> {{ q.question }}</p>
+
+      {% for option in q.options %}
+        <label>
+          <input type="radio" name="answer" value="{{ option }}" required>
+          {{ option }}
+        </label>
+      {% endfor %}
+    </div>
+
+    <button type="submit">{{ "Submit" if index + 1 == total else "Next" }}</button>
+  </form>
+
+</body>
+</html>

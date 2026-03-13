@@ -1,0 +1,78 @@
+Dataset Summary:
+Rows: 14732
+Columns: 3
+
+Columns Details:
+- id (object): 14732 unique values
+  Samples: 13731048, 13809865, 13716245, 13813146, 13716165
+- dialogue (object): 14264 unique values
+  Samples: Jane: Where is everyone, the place is packed! :D
+Micah: We are on our way :) Is there a huge line?
+Jane: What do you think? I am in it, but if you don't come soon I am entering :p
+Rudolph: Eve and I will be there in a minute :)
+Micah: Us too, we are two streets away, Grant: i made the transfer
+Grant: happy? :P
+Sarah: Yes
+Sarah: Be quicker next time or I'll stop paying for you
+Grant: lalala
+Sarah: Sigh..., Bella: Did u see Shannon today? 
+Connor: No, why?
+Bella: She was wearing a really slutty dress! XD
+Connor: She usually wears slutty dresses, why r u so excited about it? XD
+Bella: Today she's srsly looking like she's hunting for a husband!
+Connor: I might know why, Jackson is visiting the office!
+Bella: Now you're talking! I But he has a wife and 2 little kids!
+Connor: Did such things stop Shannon before? Remember Scott?
+Bella: Sweet Jesus! You're right! 
+Connor: I think though she isn't Jackson's typeXD
+Bella: Too slutty?
+Connor: Too slutty and too blond XD, Bruno: should we start planning our holiday?
+Kate: We could, did you ask Caren about the sailing trip?
+Bruno: Yeah, she's in.
+Kate: Perfect! I'll ask Tom if he'd like to take care of the organizing
+Bruno: lol, convenient... :D
+Kate: He's the most experienced after all, c'mon
+Bruno: Yeah, but maybe we should help a little? :)
+Kate: Will thing of it... :D
+Bruno: LOL, ok
+Kate: OK, but where? Croatia?
+Bruno: Dunno, maybe Tom suggests sth?
+Kate: he said Mediterranean is ok, we could also to the Caribbeans but iot's way more expensive
+Bruno: is it worth it, though?
+Kate: he says it is.
+Bruno: OK, we'll have to check if we'll make it with the wedding and everything.
+Kate: yeah, you're right, you've got so much on your plate
+Bruno: Yeah, it's a nightmare so it would be ever cooler to relax on a yacht...
+Kate: yep, I know, so let's make it happen!
+Bruno: OK, could you ask Tom to make some rough estimations concerning $$?
+Kate: yep, will get back to you when I have it.
+Bruno: Thx, take care!
+Kate: ;*, Stanley:  Looking forward to the weekend! Woot! TGIF!
+Marie: Geez, calm down.
+Stanley: Aren't you glad it's Friday?
+Marie: Nope. I have to work all weekend.
+Stanley: Aw, sux to be you!
+Marie: Yep. What are you doing this weekend?
+Stanley: Absolutely nothing. Nada. Bupkis! Can't wait!
+Marie: Sounds dull!
+Stanley: Peaceful! LOL!
+Marie: Something like that...
+Stanley: Oh, I may get ambitious and take in a film or two, but probably can't be bothered.
+Marie: It is nice to have some down time. Or so I've heard.
+Stanley: LOL...
+Marie: Well, whatever you do, have fun.
+Stanley: I won't!
+Marie: Hunh?
+Stanley: I won't have anything, just ahhhh!
+Marie: I see...
+Stanley: You say that like it's a bad thing!
+Marie: LOL!
+- Tweet (object): 14730 unique values
+  Samples: It's Ben's birthday. His uncle forgot a little, but he will come to Ben's place and will have a little something for Ben. , Alaina got a very expensive gift from Jerry. She asked Jocelyn if she should accept it. Jocelyn suggested setting a gift price limit., Sonia invites John to Ralph's birthday party tomorrow. John will attend., Caro is staying in Warsaw for the weekend, Steph maybe will visit her parents, and Yvette doesn't have any plans., The system which credits you with points for social activities, known from one of Black Mirror's episodes, was introduced in China. Charlie and Will are surprised and skeptical. They think it is exaggerated and against human rights. 
+
+
+==================== Automated Analysis ====================
+Structure: The dataset contains 14732 records and 3 columns.
+Key Identifiers: Columns that could serve as unique IDs: id
+Data Health: ⚠️ Some columns have missing values:
+  - dialogue: 1 missing (0.0%)

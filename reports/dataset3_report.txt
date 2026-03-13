@@ -1,0 +1,57 @@
+Dataset Summary:
+Rows: 818
+Columns: 3
+
+Columns Details:
+- id (object): 818 unique values
+  Samples: 13862879, 13715955, 13730858, 13611622, 13829900
+- dialogue (object): 818 unique values
+  Samples: Gaby: Hi, did you get the money?
+David: you mean for december?
+Gaby: yes
+David: not yet :( did you?
+Gaby: no :( whats going on???
+David: no idea, did you ask Dev?, Shanon: Heard something fun happened in mats 2day :)
+Sid: Yeah :)
+Victor: Y weren't u there? Should've seen it!
+Oliver: Depends on the perspective ;)
+Shanon: I'm in the mountains. With the old folks. So boring here! 
+Sid: Sry to hear that. 
+Oliver: U missed a lot!
+Shanon: Bt what?
+Victor: Remember our teacher, Mr. McKormick?
+Shanon: Yeah, the rly old guy! He's like 40!
+Oliver: And he's really creepy.
+Sid: That's the one!, Kate: What do you want for dinner?
+Gina: Didn't think of it, yet
+Kate: Maybe spaghetti?
+Gina: Yes, I love it, Phil: You have forgotten the shopping list on the table!!!
+Boris: Sh... I'm just about to get a trolley.
+Phil: No worries. I'll key it all in for you now.
+Boris: No!
+Phil: Better call you?
+Boris: Wait a sec.
+Phil: What's up?
+Boris: Sorry. Had to get inside.
+Boris: It's the stuff for the curry, wine and fruit salad things, right?
+Phil: And veggie burgers for Mom, Jordan's breakfast cereals for me + plain yogurt and mangoes for lassie.
+Boris: Aye, aye!
+Phil: And as much of it as possible organic.
+Boris: Got it!, Heidi: Could you take the things away from the balcony? I forgot about them and it's going to rain today.
+Noah: I'll do it as soon as I am back home.
+Heidi: And close all the windows in case of a storm.
+Noah: of course
+- Tweet (object): 818 unique values
+  Samples: Arnold's buying a curved TV for Black Friday. Baldwin and Evelyn want one too, Arnold sends them the shop's location., Patrick will be late for a meeting with Debra. He is often late for their meetings., Anna posted a picture with Harry on Instagram. Ron is surprised by that., Lena moved in to a new house. Lena's neighbours are old and noisy and Lena is disappointed with her new home. The house does not have built-in closets and there is a big tree in the middle of the garden that is hiding the sun all day. Lena and Stefy will rest at the sea next month., Martin will meet Gonzo later next to the police line. They have another 45 min until the real deal at 8 pm.
+
+
+==================== AI/Automated Analysis ====================
+📊 **Dataset Overview**
+The dataset consists of **818 records** and **3 columns**.
+- **Unique Identifiers**: The column(s) `id, dialogue, Tweet` appear to be unique keys for each record.
+
+🔍 **Deep Dive**
+
+💡 **Recommendations**
+- ✅ **Data Quality**: The dataset is complete with no missing values. This is excellent for immediate analysis.
+- 🔑 **Indexing**: Use `id` as your primary index for faster lookups.
